@@ -9,10 +9,11 @@ license: MIT
 Run `youtube-dataset-downloader`. It needs no installation where `uv` is there, and brings FFmpeg along:
 
 ```bash
-uvx youtube-dataset-downloader vggsound --split test --sample 100 -f wav --sample-rate 16000 --mono
+uvx --from https://github.com/founden-bot/youtube-dataset-downloader/archive/main.zip \
+  youtube-dataset-downloader vggsound --split test --sample 100 -f wav --sample-rate 16000 --mono
 ```
 
-Without `uv`: `pip install youtube-dataset-downloader`, then `youtube-dataset-downloader`. `--help` lists the datasets it knows.
+Without `uv`: `pip install https://github.com/founden-bot/youtube-dataset-downloader/archive/main.zip`, then `youtube-dataset-downloader`. `--help` lists the datasets it knows.
 
 - Before a download, `--check` says which videos YouTube still has (free, a few thousand a minute) and `--dry-run` how many clips it is.
 - `--label TEXT`, `--split NAME`, `--sample N` and `-n N` choose the clips. Start with a small sample.
