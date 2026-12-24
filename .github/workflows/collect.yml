@@ -1,0 +1,31 @@
+name: Keep an earlier run's lists
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: The run whose lists to keep
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          path: online
+          merge-multiple: true
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+      - run: python3 .github/summary.py
+      - run: |
+          git config user.name Suprsonic
+          git config user.email support@suprsonic.ai
+          git add online
+          git diff --cached --quiet || git commit -m "What is still online on $(date -u +%Y-%m-%d)"
+          git pull --rebase && git push
