@@ -1,0 +1,52 @@
+name: What is still online
+
+# Asks YouTube for every video of these lists, and keeps the answer in the folder online: a CSV for each list, and
+# summary.csv. Run by hand. It downloads no video and needs no key.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        list: [audioset-eval, audioset-balanced, vggsound, kinetics-400-val, kinetics-400-test, kinetics-600-val,
+               kinetics-700-val, kinetics-700-test, youcook2, youcook2-test, activitynet-captions, panda-70m-val, panda-70m-test]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -q .
+      - run: youtube-dataset-downloader ${{ matrix.list }} --check -o asked
+      - run: mkdir online-part && mv asked/online.csv online-part/${{ matrix.list }}.csv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.list }}
+          path: online-part/
+
+  keep:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          path: online
+          merge-multiple: true
+      - run: python3 .github/summary.py
+      - run: |
+          cat online/summary.csv >> "$GITHUB_STEP_SUMMARY"
+          git config user.name Suprsonic
+          git config user.email support@suprsonic.ai
+          git add online
+          git diff --cached --quiet || git commit -m "What is still online on $(date -u +%Y-%m-%d)"
+          git push
