@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "youtube-dataset-downloader"
+version = "0.1.0"
+description = "Download the clips of a YouTube video or audio dataset: AudioSet, VGGSound, Kinetics, YouCook2, ActivityNet, Panda-70M, or your own list of ids with start and end times. Goes on where it stopped, also on servers YouTube blocks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Suprsonic", email = "support@suprsonic.ai" }]
+keywords = ["youtube-dataset", "audioset", "audioset-download", "vggsound", "kinetics", "kinetics-700", "kinetics-downloader", "youcook2", "activitynet", "panda-70m", "howto100m", "video-dataset", "audio-dataset", "youtube-clips", "yt-dlp", "machine-learning"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "bulk-video-downloader>=0.1.8,<0.2",
+    "yt-dlp[default,deno]>=2026.6.9",
+]
+
+[project.scripts]
+youtube-dataset-downloader = "youtube_dataset_downloader.cli:main"
+
+[project.urls]
+Homepage = "https://suprsonic.ai/youtube-dataset-download?utm_source=youtube-dataset-downloader&utm_medium=pypi"
+Pricing = "https://suprsonic.ai/plans?utm_source=youtube-dataset-downloader&utm_medium=pypi"
+Source = "https://github.com/founden-bot/youtube-dataset-downloader"
+Issues = "https://github.com/founden-bot/youtube-dataset-downloader/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["youtube_dataset_downloader"]
+
+[tool.hatch.build.targets.sdist]
+include = ["youtube_dataset_downloader/", "tests/", "README.md", "LICENSE"]
