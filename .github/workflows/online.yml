@@ -5,6 +5,13 @@ name: What is still online
 
 on:
   workflow_dispatch:
+    inputs:
+      lists:
+        description: The lists to ask for, as the tool names them
+        default: >-
+          ["audioset-eval", "audioset-balanced", "vggsound", "kinetics-400-val", "kinetics-400-test", "kinetics-600-val",
+          "kinetics-700-val", "kinetics-700-test", "youcook2", "youcook2-test", "activitynet-captions", "panda-70m-val",
+          "panda-70m-test"]
 
 permissions:
   contents: write
@@ -12,20 +19,19 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        list: [audioset-eval, audioset-balanced, vggsound, kinetics-400-val, kinetics-400-test, kinetics-600-val,
-               kinetics-700-val, kinetics-700-test, youcook2, youcook2-test, activitynet-captions, panda-70m-val, panda-70m-test]
+        list: ${{ fromJSON(inputs.lists) }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install -q .
-      - run: youtube-dataset-downloader ${{ matrix.list }} --check -o asked
+      - run: youtube-dataset-downloader ${{ matrix.list }} --check -w 8 -o asked
       - run: mkdir online-part && mv asked/online.csv online-part/${{ matrix.list }}.csv
       - uses: actions/upload-artifact@v7
         with:
@@ -49,4 +55,4 @@ jobs:
           git config user.email support@suprsonic.ai
           git add online
           git diff --cached --quiet || git commit -m "What is still online on $(date -u +%Y-%m-%d)"
-          git push
+          git pull --rebase && git push

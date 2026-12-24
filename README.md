@@ -128,6 +128,15 @@ for result in download(clips, out="dogs", format="wav", sample_rate=16000, mono=
 still_there = {video for video, state in online(clip.video for clip in clips) if state == "online"}
 ```
 
+## In Claude Code, Codex or Cursor
+
+```bash
+npx skills add founden-bot/youtube-dataset-downloader
+```
+
+Then ask for what you want: "get me 200 clips of a dog barking as 16 kHz WAV". Or without the skill, name the command:
+`uvx youtube-dataset-downloader`, which needs no installation.
+
 ## On a server YouTube blocks
 
 ```bash
