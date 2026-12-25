@@ -33,17 +33,21 @@ lists, and for 1,000 of its videos at random where a list is longer:
 
 | Dataset | Clips | Videos | Asked | Still online | Private | Removed |
 |---|---|---|---|---|---|---|
+| MusicCaps, all clips | 5,521 | 5,521 | all | 95.9% | 1.5% | 2.6% |
 | Panda-70M, training, 2M subset | 2,400,000 | 800,000 | 1,000 | 95.6% | 2.9% | 1.5% |
 | Panda-70M, test | 6,000 | 2,000 | all | 94.4% | 3.1% | 2.5% |
 | Panda-70M, validation | 6,000 | 2,000 | all | 94.3% | 3.3% | 2.4% |
+| AudioCaps, test | 975 | 975 | all | 89.8% | 3.3% | 6.9% |
 | Kinetics-700-2020 test | 64,535 | 64,260 | all | 89.7% | 3.8% | 6.5% |
 | YouCook2, test | 1,604 | 210 | all | 89.0% | 6.7% | 4.3% |
-| Kinetics-700-2020 train | 536,499 | 534,073 | 1,000 | 89.0% | 4.1% | 6.9% |
+| Kinetics-700-2020 train | 536,499 | 534,073 | all | 88.7% | 4.8% | 6.5% |
+| AudioCaps, train | 49,838 | 49,838 | all | 88.4% | 4.2% | 7.4% |
+| AudioCaps, validation | 495 | 495 | all | 87.9% | 5.3% | 6.9% |
 | Kinetics-700-2020 validation | 33,966 | 33,914 | all | 87.1% | 4.9% | 8.0% |
+| Kinetics-600 train | 371,354 | 370,582 | all | 86.6% | 5.9% | 7.5% |
 | YouCook2, train and validation | 13,829 | 1,790 | all | 86.6% | 6.9% | 6.5% |
 | Kinetics-600 validation | 28,318 | 28,313 | all | 86.5% | 5.8% | 7.7% |
-| Kinetics-600 train | 371,354 | 370,582 | 1,000 | 85.4% | 6.7% | 7.9% |
-| VGGSound, train and test | 199,176 | 161,609 | 1,000 | 85.2% | 3.8% | 11.0% |
+| VGGSound, train and test | 199,176 | 161,609 | all | 85.4% | 4.5% | 10.1% |
 | HowTo100M, all videos | 136 million | 1,238,911 | 1,000 | 84.8% | 7.0% | 8.2% |
 | AudioSet, unbalanced train | 2,041,789 | 2,041,789 | 1,000 | 83.0% | 5.2% | 11.8% |
 | AudioSet, balanced train | 22,160 | 22,160 | all | 81.8% | 5.3% | 12.9% |
@@ -51,9 +55,10 @@ lists, and for 1,000 of its videos at random where a list is longer:
 | Kinetics-600 test | 72,924 | 72,924 | all | 81.7% | 5.8% | 12.5% |
 | Kinetics-400 validation | 19,906 | 19,906 | all | 80.0% | 7.0% | 13.0% |
 | ActivityNet Captions, train and both validation files | 71,952 | 14,926 | all | 80.0% | 7.1% | 12.9% |
-| Kinetics-400 train | 246,534 | 246,534 | 1,000 | 79.8% | 7.7% | 12.5% |
+| Kinetics-400 train | 246,534 | 246,534 | all | 78.8% | 7.7% | 13.5% |
 | Kinetics-400 test | 39,805 | 39,805 | all | 78.4% | 7.3% | 14.3% |
 | MSR-VTT, train | 6,513 | 4,668 | 1,000 | 75.0% | 7.1% | 17.9% |
+| MSR-VTT, test | 2,990 | 2,151 | all | 70.8% | 8.6% | 20.6% |
 
 A share of 1,000 lies within 3 points of the whole list's, 19 times out of 20. To know it for the clips you want, before you
 download anything:
