@@ -4,6 +4,8 @@ Download the clips of a YouTube dataset: AudioSet, VGGSound, Kinetics, MusicCaps
 a list of your own with video ids, start and end times. Only the seconds the list names, as MP4, WAV, FLAC, MP3 or M4A, with every
 label in one CSV.
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/youtube-dataset-downloader/blob/main/notebook.ipynb)
+
 ```bash
 pip install https://github.com/founden-bot/youtube-dataset-downloader/archive/main.zip
 youtube-dataset-downloader audioset-balanced --label dog
