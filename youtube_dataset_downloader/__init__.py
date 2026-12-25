@@ -1,4 +1,4 @@
-"""Clips of a YouTube dataset (AudioSet, VGGSound, Kinetics, YouCook2, ActivityNet, Panda-70M, or a list of your own)."""
+"""Clips of a YouTube dataset (AudioSet, VGGSound, Kinetics, MusicCaps, AudioCaps, YouCook2, ActivityNet, Panda-70M, or a list of your own)."""
 
 __version__ = "0.1.0"
 

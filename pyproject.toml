@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "youtube-dataset-downloader"
 version = "0.1.0"
-description = "Download the clips of a YouTube video or audio dataset: AudioSet, VGGSound, Kinetics, YouCook2, ActivityNet, Panda-70M, or your own list of ids with start and end times. Goes on where it stopped, also on servers YouTube blocks."
+description = "Download the clips of a YouTube video or audio dataset: AudioSet, VGGSound, Kinetics, MusicCaps, AudioCaps, YouCook2, ActivityNet, Panda-70M, or your own list of ids with start and end times. Goes on where it stopped, also on servers YouTube blocks."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Suprsonic", email = "support@suprsonic.ai" }]
-keywords = ["youtube-dataset", "audioset", "audioset-download", "vggsound", "kinetics", "kinetics-700", "kinetics-downloader", "youcook2", "activitynet", "panda-70m", "howto100m", "video-dataset", "audio-dataset", "youtube-clips", "yt-dlp", "machine-learning"]
+keywords = ["youtube-dataset", "audioset", "audioset-download", "vggsound", "kinetics", "kinetics-700", "kinetics-downloader", "musiccaps", "audiocaps", "youcook2", "activitynet", "panda-70m", "howto100m", "video-dataset", "audio-dataset", "youtube-clips", "yt-dlp", "machine-learning"]
 classifiers = [
     "Environment :: Console",
     "Intended Audience :: Science/Research",

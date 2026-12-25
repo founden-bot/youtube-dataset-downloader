@@ -1,7 +1,8 @@
 # YouTube dataset downloader
 
-Download the clips of a YouTube dataset: AudioSet, VGGSound, Kinetics, YouCook2, ActivityNet, Panda-70M, or a list of your own
-with video ids, start and end times. Only the seconds the list names, as MP4, WAV, FLAC, MP3 or M4A, with every label in one CSV.
+Download the clips of a YouTube dataset: AudioSet, VGGSound, Kinetics, MusicCaps, AudioCaps, YouCook2, ActivityNet, Panda-70M, or
+a list of your own with video ids, start and end times. Only the seconds the list names, as MP4, WAV, FLAC, MP3 or M4A, with every
+label in one CSV.
 
 ```bash
 pip install https://github.com/founden-bot/youtube-dataset-downloader/archive/main.zip
@@ -27,7 +28,7 @@ youtube-dataset-downloader audioset-balanced --label dog
 
 ## How much of each dataset is still there
 
-These datasets are lists of links, and videos disappear. On 24 December 2026 we asked YouTube for every video of most of these
+These datasets are lists of links, and videos disappear. On 24 and 25 December 2026 we asked YouTube for every video of most of these
 lists, and for 1,000 of its videos at random where a list is longer:
 
 | Dataset | Clips | Videos | Asked | Still online | Private | Removed |
@@ -63,7 +64,9 @@ youtube-dataset-downloader vggsound --split test --check
 
 It asks YouTube's preview service, which does not turn servers away: a few thousand videos a minute, free, without a key. The
 answer for every video is in `clips/online.csv`. Ours for whole lists are in the folder
-[online](https://github.com/founden-bot/youtube-dataset-downloader/tree/main/online), a CSV each.
+[online](https://github.com/founden-bot/youtube-dataset-downloader/tree/main/online), a CSV each. The
+[YouTube Dataset Checker](https://huggingface.co/spaces/suprsonic/youtube-dataset-checker) shows them, and checks a list of yours,
+in the browser.
 
 ## Use it
 
@@ -80,6 +83,8 @@ youtube-dataset-downloader my-clips.csv --dry-run                               
 |---|---|
 | AudioSet | `audioset-eval`, `audioset-balanced`, `audioset-unbalanced` |
 | VGGSound | `vggsound` (`--split train` or `test`) |
+| MusicCaps | `musiccaps` |
+| AudioCaps | `audiocaps-train`, `audiocaps-val`, `audiocaps-test`; version 2 as the CSV its makers publish |
 | Kinetics 400, 600, 700-2020 | `kinetics-400-train`, `-val`, `-test`, and the same for `600` and `700` |
 | YouCook2 | `youcook2` (`--split training` or `validation`), `youcook2-test` (its makers leave out the sentences) |
 | ActivityNet Captions | `activitynet-captions` |

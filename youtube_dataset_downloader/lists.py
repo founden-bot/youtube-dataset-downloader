@@ -33,6 +33,8 @@ DATASETS = {
     "audioset-balanced": _AUDIOSET + "balanced_train_segments.csv",
     "audioset-unbalanced": _AUDIOSET + "unbalanced_train_segments.csv",
     "vggsound": "https://www.robots.ox.ac.uk/~vgg/data/vggsound/vggsound.csv",
+    "musiccaps": "https://huggingface.co/datasets/google/MusicCaps/resolve/main/musiccaps-public.csv",
+    **{f"audiocaps-{split}": f"https://raw.githubusercontent.com/cdjkim/audiocaps/master/dataset/{split}.csv" for split in ("train", "val", "test")},
     **{f"kinetics-{name}-{split}": f"{_KINETICS}{folder}/annotations/{split}.csv"
        for name, folder in (("400", "400"), ("600", "600"), ("700", "700_2020")) for split in ("train", "val", "test")},
     "youcook2": "http://youcook2.eecs.umich.edu/static/YouCookII/youcookii_annotations_trainval.tar.gz",
@@ -45,8 +47,8 @@ _AUDIOSET_NAMES = _AUDIOSET + "class_labels_indices.csv"
 
 # What a column is called in the lists read so far, in the order it is looked for. `columns` names any other.
 VIDEO = ("youtube_id", "ytid", "video_id", "videoid", "yt_id", "youtubeid", "id", "url", "video_url", "youtube_url", "link", "video")
-START = ("start_seconds", "time_start", "start_time", "start", "clip_start", "start_sec", "begin", "from", "timestamp", "segment")
-END = ("end_seconds", "time_end", "end_time", "end", "clip_end", "end_sec", "stop", "to")
+START = ("start_seconds", "time_start", "start_time", "start", "clip_start", "start_sec", "start_s", "begin", "from", "timestamp", "segment")
+END = ("end_seconds", "time_end", "end_time", "end", "clip_end", "end_sec", "end_s", "stop", "to")
 LABEL = ("label", "labels", "positive_labels", "caption", "sentence", "class", "category", "text", "description", "name")
 SPLIT = ("split", "subset", "set")
 OWN = ("clip_id", "clip_name", "video_id", "video")
@@ -129,13 +131,17 @@ def _clips(video: str, spans: list, labels: object, split: str) -> Iterator[Clip
                 yield Clip(video, start, end, _words(own), split)
 
 
+def _plain(name: object) -> str:
+    return re.sub(r"[\s-]+", "_", str(name).strip().lower())
+
+
 def _column(names: Iterable[str], wanted: tuple[str, ...], told: str | None) -> str | None:
     names = list(names)
     if told:
         if told not in names:
             raise ValueError(f"there is no column {told!r}; the list has {', '.join(names)}")
         return told
-    plain = {re.sub(r"[\s-]+", "_", str(name).strip().lower()): name for name in reversed(names)}
+    plain = {_plain(name): name for name in reversed(names)}
     return next((plain[name] for name in wanted if name in plain), None)
 
 
@@ -177,7 +183,9 @@ def _of_table(text: str, columns: dict[str, str | None], length: float) -> Itera
     body = text if not comments else "\n".join(lines)
     rows = csv.reader(io.StringIO(body), delimiter=tab, skipinitialspace=True)
     first = next((row for row in rows if row), [])
-    if any(video_id(cell) for cell in first):  # no heading: the id, its seconds, its words, its split
+    # A heading can be as long as an id ("audiocap_id", "aspect_list"): a row that names the video's column is one.
+    headed = any(_plain(cell) in VIDEO or cell in columns.values() for cell in first)
+    if not headed and any(video_id(cell) for cell in first):  # no heading: the id, its seconds, its words, its split
         named = [name.strip() for name in comments[-1].lstrip("# ").split(tab)] if comments else []
         if len(named) == len(first):
             yield from _of_rows((dict(zip(named, row)) for row in _with(first, rows)), columns, length)
@@ -244,7 +252,12 @@ def parse(text: str, *, columns: dict[str, str | None] | None = None, length: fl
         clips = _of_json(data, told, length)
     else:
         clips = _of_table(text, told, length)
-    kept = list(dict.fromkeys(clip for clip in clips if clip.end is None or clip.end > clip.start))
+    # The same seconds of a video are one clip, also where the list describes them more than once (AudioCaps, five captions).
+    said: dict[Clip, dict[str, None]] = {}
+    for clip in clips:
+        if clip.end is None or clip.end > clip.start:
+            said.setdefault(replace(clip, label=""), {})[clip.label] = None
+    kept = [replace(clip, label="; ".join(label for label in labels if label)) for clip, labels in said.items()]
     # A list's own name is a file's name only where it names one clip, not a video with several.
     times = Counter(clip.own for clip in kept if clip.own)
     return [clip if times[clip.own] < 2 else replace(clip, own="") for clip in kept]

@@ -33,6 +33,14 @@ def test_vggsound_has_no_heading_and_names_only_the_start():
     assert parse(f"{A},1,people marching,test", length=5)[0].end == 6
 
 
+def test_musiccaps_and_audiocaps_have_headings_as_long_as_an_id():
+    assert parse(f'ytid,start_s,end_s,audioset_positive_labels,aspect_list,caption\n{A},30,40,"/m/0140xf","[\'low quality\']","A sad ballad, slow."\n') == [
+        Clip(A, 30, 40, "A sad ballad, slow.")]
+    # AudioCaps says the same ten seconds in up to five captions: one clip, with all of them.
+    assert parse(f"audiocap_id,youtube_id,start_time,caption\n1,{A},130,A woman talks\n2,{A},130,Water pours\n3,{B},0,A dog barks\n") == [
+        Clip(A, 130, 140, "A woman talks; Water pours"), Clip(B, 0, 10, "A dog barks")]
+
+
 def test_kinetics_and_its_file_names():
     clip = parse(f"label,youtube_id,time_start,time_end,split,is_cc\nabseiling,{A},417,427,val,0\n")[0]
     assert clip == Clip(A, 417, 427, "abseiling", "val") and clip.name == f"{A}_000417_000427"

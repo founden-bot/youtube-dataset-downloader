@@ -1,6 +1,6 @@
 ---
 name: youtube-dataset
-description: "Download the clips of a YouTube video or audio dataset by name (AudioSet, VGGSound, Kinetics-400/600/700, YouCook2, ActivityNet Captions, Panda-70M) or from any list of YouTube ids with start and end times, as MP4, WAV, FLAC, MP3 or M4A with their labels. Use when someone wants to build, rebuild or sample such a dataset, asks how much of it is still online, or has yt-dlp answer 'Sign in to confirm you're not a bot' while collecting one."
+description: "Download the clips of a YouTube video or audio dataset by name (AudioSet, VGGSound, Kinetics-400/600/700, MusicCaps, AudioCaps, YouCook2, ActivityNet Captions, Panda-70M) or from any list of YouTube ids with start and end times, as MP4, WAV, FLAC, MP3 or M4A with their labels. Use when someone wants to build, rebuild or sample such a dataset, asks how much of it is still online, or has yt-dlp answer 'Sign in to confirm you're not a bot' while collecting one."
 license: MIT
 ---
 
