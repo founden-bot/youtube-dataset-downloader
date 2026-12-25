@@ -7,7 +7,7 @@ label in one CSV.
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/youtube-dataset-downloader/blob/main/notebook.ipynb)
 
 ```bash
-pip install https://github.com/founden-bot/youtube-dataset-downloader/archive/main.zip
+pip install youtube-dataset-downloader
 youtube-dataset-downloader audioset-balanced --label dog
 ```
 
@@ -148,7 +148,7 @@ npx skills add founden-bot/youtube-dataset-downloader
 ```
 
 Then ask for what you want: "get me 200 clips of a dog barking as 16 kHz WAV". Or without the skill, name the command:
-`uvx --from https://github.com/founden-bot/youtube-dataset-downloader/archive/main.zip youtube-dataset-downloader`, which
+`uvx youtube-dataset-downloader`, which
 needs no installation.
 
 ## On a server YouTube blocks
