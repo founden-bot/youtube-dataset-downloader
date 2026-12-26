@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "youtube-dataset-downloader"
-version = "0.1.1"
+version = "0.1.3"
 description = "Download the clips of a YouTube video or audio dataset: AudioSet, VGGSound, Kinetics, MusicCaps, AudioCaps, YouCook2, ActivityNet, Panda-70M, or your own list of ids with start and end times. Goes on where it stopped, also on servers YouTube blocks."
 readme = "README.md"
 license = "MIT"
@@ -21,7 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 dependencies = [
-    "bulk-video-downloader>=0.1.8,<0.2",
+    "bulk-video-downloader>=0.1.11,<0.2",
     "yt-dlp[default,deno]>=2026.6.9",
 ]
 
