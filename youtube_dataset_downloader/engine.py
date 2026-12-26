@@ -370,8 +370,15 @@ def download(
         raise ValueError(f"format is one of {', '.join(FORMATS)}, not {format!r}")
     if str(quality) not in QUALITIES:
         raise ValueError(f"quality is one of {', '.join(QUALITIES)}, not {quality!r}")
+    saved = ""
+    try:
+        from pathlib import Path
+        root = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        saved = (root / "suprsonic" / "key").read_text(encoding="utf-8").strip()
+    except (OSError, ValueError, RuntimeError):
+        saved = ""
     job = _Job(out, format, str(quality), sample_rate, mono, by_label,
-               (api_key or os.environ.get("SUPRSONIC_API_KEY") or "").strip(), via or f"youtube-dataset-downloader/{__version__}",
+               (api_key or os.environ.get("SUPRSONIC_API_KEY") or saved).strip(), via or f"youtube-dataset-downloader/{__version__}",
                use_api, api_first, budget or Budget(max_credits), Site())
     videos: dict[tuple[str, bool], list[Clip]] = {}
     for clip in clips:
