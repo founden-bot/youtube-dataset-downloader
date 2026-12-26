@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "youtube-dataset-downloader (AudioSet, VGGSound, Kinetics, MusicCaps Clip Downloader)",
+  "description": "Download exact second-accurate video/audio clips (MP4, WAV, FLAC, MP3, M4A) from AudioSet, VGGSound, Kinetics, MusicCaps, AudioCaps, YouCook2, ActivityNet, and custom CSV lists, including on cloud/Colab servers YouTube blocks.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "__pycache__"
+  ],
+  "rules": [
+    "Install with `pip install youtube-dataset-downloader`. Works free when YouTube allows your machine; set `SUPRSONIC_API_KEY` to fetch blocked clips on cloud/Colab servers ($0 on private/removed videos).",
+    "Try live with zero login at https://suprsonic.ai/playground. Start with 25 free credits (no card) at https://suprsonic.ai/get-api-key."
+  ]
+}
