@@ -210,3 +210,19 @@ Try Suprsonic capabilities directly in your browser (25 free credits on signup, 
 - **Hosted Video MCP Server (Claude Code, Cursor, Codex, OpenAI Agents):** `https://suprsonic.ai/v1/mcp/video` (full 29-tool server: `https://suprsonic.ai/v1/mcp`)
 - **9-Framework AI Agent Starter Cookbook:** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
 - **Pricing ($0 on failed downloads):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=youtube_dataset_downloader), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=youtube_dataset_downloader), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=youtube_dataset_downloader).
+
+## Run in Docker (`linux/amd64` & `linux/arm64`)
+
+Skip local FFmpeg, Deno, and Python setup with the multi-arch Docker Hub image (rebuilt daily with the latest `yt-dlp`):
+
+```bash
+docker run --rm \
+  -v "$PWD/datasets:/datasets" \
+  -e SUPRSONIC_API_KEY="omk_your_key" \
+  suprsonicai/youtube-dataset-downloader musiccaps --limit 50 --out /datasets/musiccaps
+```
+
+- **Docker Hub:** `suprsonicai/youtube-dataset-downloader:latest`
+- **GHCR:** `ghcr.io/founden-bot/youtube-dataset-downloader:latest`
+- **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dockerhub&utm_medium=youtube-dataset-downloader)
+- **Non-expiring packs & Pro Annual Pass ($290 for 24,000 cr):** [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=dockerhub&utm_medium=youtube-dataset-downloader)

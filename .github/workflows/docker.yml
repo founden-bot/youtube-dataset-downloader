@@ -1,0 +1,60 @@
+name: Docker image
+
+# Builds and publishes multi-arch suprsonicai/youtube-dataset-downloader (Docker Hub) and ghcr.io/founden-bot/youtube-dataset-downloader.
+
+on:
+  push:
+    branches: [main]
+    paths: [Dockerfile, "youtube_dataset_downloader/**", pyproject.toml, .github/workflows/docker.yml]
+  schedule:
+    - cron: "50 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  GHCR_IMAGE: ghcr.io/founden-bot/youtube-dataset-downloader
+  HUB_IMAGE: docker.io/suprsonicai/youtube-dataset-downloader
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q build
+          python -m build --wheel
+          VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/login-action@v3
+        with:
+          username: suprsonicai
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and smoke-test CLI, FFmpeg & Deno
+        run: |
+          docker build -q -t tried .
+          docker run --rm tried --help > help.txt
+          head -n 25 help.txt
+          grep -qi "dataset" help.txt
+          docker run --rm --entrypoint ffmpeg tried -version | head -n 1
+          docker run --rm --entrypoint deno tried --version | head -n 1
+      - name: Build and push multi-arch images (amd64 + arm64)
+        run: >
+          docker buildx build --push --platform linux/amd64,linux/arm64
+          --label org.opencontainers.image.source=https://github.com/founden-bot/youtube-dataset-downloader
+          --label "org.opencontainers.image.description=Cloud-safe YouTube dataset downloader (AudioSet, VGGSound, Kinetics, MusicCaps, Panda-70M) with FFmpeg, Deno & Suprsonic fallback"
+          --label org.opencontainers.image.licenses=MIT
+          -t $GHCR_IMAGE:latest -t $GHCR_IMAGE:$VERSION
+          -t $HUB_IMAGE:latest -t $HUB_IMAGE:$VERSION .
