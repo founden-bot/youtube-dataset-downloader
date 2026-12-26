@@ -44,7 +44,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Build and smoke-test CLI, FFmpeg & Deno
         run: |
-          docker build -q -t tried .
+          docker build --progress=plain -t tried .
           docker run --rm tried --help > help.txt
           head -n 25 help.txt
           grep -qi "dataset" help.txt
