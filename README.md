@@ -175,7 +175,7 @@ needs no card.
 | The same, sound only | 2 credits |
 | A video that does not arrive | nothing |
 
-500 credits are $9 once and do not expire: about 166 videos. 9,000 are $99: 3,000 videos, or 4,500 for their sound
+500 credits are $9 once, valid for 12 months: about 166 videos. 9,000 are $99: 3,000 videos, or 4,500 for their sound
 ([prices](https://suprsonic.ai/plans?utm_source=youtube-dataset-downloader&utm_medium=readme)). A clip is up to 3 minutes through
 the API; for a longer one the whole video comes and is cut on your machine, at the same price.
 
@@ -209,7 +209,7 @@ Try Suprsonic capabilities directly in your browser (25 free credits on signup, 
 - **Zero-login browser playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground?utm_source=github&utm_medium=youtube_dataset_downloader)
 - **Hosted Video MCP Server (Claude Code, Cursor, Codex, OpenAI Agents):** `https://suprsonic.ai/v1/mcp/video` (full 29-tool server: `https://suprsonic.ai/v1/mcp`)
 - **9-Framework AI Agent Starter Cookbook:** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
-- **Pricing ($0 on failed downloads):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=youtube_dataset_downloader), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=youtube_dataset_downloader), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=youtube_dataset_downloader).
+- **Pricing ($0 on failed downloads):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=youtube_dataset_downloader), prepaid packs (valid for 12 months) from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=youtube_dataset_downloader), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=youtube_dataset_downloader).
 
 ## Run in Docker (`linux/amd64` & `linux/arm64`)
 
@@ -225,7 +225,7 @@ docker run --rm \
 - **Docker Hub:** `suprsonicai/youtube-dataset-downloader:latest`
 - **GHCR:** `ghcr.io/founden-bot/youtube-dataset-downloader:latest`
 - **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dockerhub&utm_medium=youtube-dataset-downloader)
-- **Non-expiring packs & Pro Annual Pass ($290 for 24,000 cr):** [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=dockerhub&utm_medium=youtube-dataset-downloader)
+- **Prepaid packs & Pro Annual Pass ($290 for 24,000 cr):** [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=dockerhub&utm_medium=youtube-dataset-downloader)
 
 ## 1-Click Login, Official MCP OCI Containers & Self-Serve Pricing
 
