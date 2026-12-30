@@ -216,7 +216,8 @@ def test_the_credits_end_and_the_offer_is_said_once(world, capsys):
         file.write(f"{B},1,2,x\n{C},1,2,y\n{A},1,2,z\n")
     assert cli.main(["list.csv", "-w", "1"]) == 1
     assert [row["status"] for row in saved()] == ["done", "failed", "done"]
-    assert capsys.readouterr().out.count("https://suprsonic.ai/buy") == 1
+    said = capsys.readouterr().out
+    assert said.count("https://suprsonic.ai/plans") == 1 and "https://suprsonic.ai/buy" not in said
 
 
 def test_most_a_run_may_use(world, capsys):
